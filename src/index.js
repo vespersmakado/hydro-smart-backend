@@ -28,6 +28,8 @@ app.use("/api/logs", logsRoutes);
 app.use("/api/errors", errorsRoutes);
 app.use("/api/notifications", notificationsRoutes);
 
-app.listen(3000, () => {
-  console.log("Backend running on port 3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Backend running on port ${PORT}`);
 });
