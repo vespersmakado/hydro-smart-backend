@@ -11,6 +11,56 @@ const supabase = createClient(
 
 /*
 |--------------------------------------------------------------------------
+| 0. GET ALL SENSORS  (ADDED - REQUIRED FOR FRONTEND)
+|--------------------------------------------------------------------------
+*/
+router.get("/", async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from("sensors")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      return res.status(400).json({ error: error.message });
+    }
+
+    return res.status(200).json(data);
+  } catch (err) {
+    return res.status(500).json({
+      error: "Internal server error",
+      details: err.message,
+    });
+  }
+});
+
+/*
+|--------------------------------------------------------------------------
+| 0. GET ALL SENSORS
+|--------------------------------------------------------------------------
+*/
+router.get("/", async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from("sensors")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      return res.status(400).json({ error: error.message });
+    }
+
+    return res.status(200).json(data);
+  } catch (err) {
+    return res.status(500).json({
+      error: "Internal server error",
+      details: err.message,
+    });
+  }
+});
+
+/*
+|--------------------------------------------------------------------------
 | 1. REGISTER SENSOR
 |--------------------------------------------------------------------------
 */
